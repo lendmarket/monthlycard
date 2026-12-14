@@ -1,9 +1,35 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>monthly. 카드매출렌탈 — 쓰던 장비 그대로 운영자금 확보</title>
+
+  <!-- SEO & 카카오톡 / SNS 링크 공유 미리보기 (Open Graph) 설정 -->
+  <meta name="description" content="대출 아님 · 신용점수 영향 없음! 쓰던 매장 장비 그대로 매각대금을 운영자금으로 확보하고, 완납 시 소유권은 100% 사장님께 이전됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="monthly. 먼슬리" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="monthly. 카드매출렌탈 — 쓰던 장비 그대로 운영자금 확보" />
+  <meta property="og:description" content="대출 아님 · 신용점수 영향 없음! 매장 보유 장비로 운영자금을 확보하고, 렌탈 완납 시 소유권은 100% 사장님께 이전됩니다." />
+  <meta property="og:image" content="https://monthlycard.web.app/og-image.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="monthly. 카드매출렌탈 — 쓰던 매장 장비 그대로 운영자금 확보" />
+
+  <!-- 트위터 / 메시지 카드 호환 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="monthly. 카드매출렌탈 — 쓰던 장비 그대로 운영자금 확보" />
+  <meta name="twitter:description" content="대출 아님 · 신용점수 영향 없음! 매장 보유 장비로 운영자금을 확보하고, 렌탈 완납 시 소유권은 100% 사장님께 이전됩니다." />
+  <meta name="twitter:image" content="https://monthlycard.web.app/og-image.png?v=2" />
+
+  <!-- 브라우저 탭 파비콘 (monthly. 코랄 리본 M 심볼) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130'%3E%3Crect width='180' height='130' rx='32' fill='%230B1120'/%3E%3Cpath d='M69 28v68a16 16 0 0 0 32 0V28Z' fill='%23B92F28'/%3E%3Cpath d='M135 28v68a16 16 0 0 0 32 0V28Z' fill='%23B92F28'/%3E%3Cpath d='M14 108c0 2.5 2.4 3.5 4.6 1.8L101 48V29c0-13-14-18-27-9L23 53c-6 4-9 9-9 16Z' fill='%23EE5D53'/%3E%3Cpath d='M101 48l39-28c13-9 27-4 27 9v20l-66 50Z' fill='%23EE5D53'/%3E%3C/svg%3E"
+  />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -94,6 +120,108 @@
     const { useState, useEffect, useRef } = React;
 
     const KAKAO_CHAT_URL = 'http://pf.kakao.com/_ZutxeX/chat';
+
+    // 카카오톡 / SNS 링크 공유 전용 1200x630 고해상도 썸네일(og-image.png) 생성 & 다운로드
+    function downloadOgImagePng() {
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+          <defs>
+            <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#070B14" />
+              <stop offset="52%" stop-color="#0E172C" />
+              <stop offset="100%" stop-color="#220A19" />
+            </linearGradient>
+            <radialGradient id="glow-crimson" cx="85%" cy="22%" r="55%">
+              <stop offset="0%" stop-color="#E11D48" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="glow-bottom" cx="15%" cy="92%" r="48%">
+              <stop offset="0%" stop-color="#FF5A6E" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#FF5A6E" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="og-m-front" x1="10" y1="22" x2="160" y2="105" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F26A60" />
+              <stop offset="55%" stop-color="#E55249" />
+              <stop offset="100%" stop-color="#D8433B" />
+            </linearGradient>
+            <linearGradient id="og-m-pillar" x1="0" y1="28" x2="0" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9E2520" />
+              <stop offset="50%" stop-color="#C53830" />
+              <stop offset="100%" stop-color="#D8463E" />
+            </linearGradient>
+            <linearGradient id="cta-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E11D48" />
+              <stop offset="100%" stop-color="#FF4D67" />
+            </linearGradient>
+          </defs>
+
+          <!-- 배경 레이어 -->
+          <rect width="1200" height="630" fill="url(#bg-grad)" />
+          <rect width="1200" height="630" fill="url(#glow-crimson)" />
+          <rect width="1200" height="630" fill="url(#glow-bottom)" />
+          <rect x="28" y="28" width="1144" height="574" rx="34" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2" />
+
+          <!-- 좌측 상단 확정 monthly. 기본 가로형 로고 -->
+          <g transform="translate(82, 66) scale(0.46)">
+            <path d="M 62 28 L 62 98 A 17 17 0 0 0 96 98 L 96 28 Z" fill="url(#og-m-pillar)" />
+            <path d="M 132 28 L 132 98 A 17 17 0 0 0 166 98 L 166 28 Z" fill="url(#og-m-pillar)" />
+            <path d="M 6 111.5 C 6 114.2, 8.5 115.2, 10.8 113.5 L 96 48.5 L 96 29 C 96 15.5, 81 10.5, 67 19.5 L 15 53 C 8.8 57, 6 62.5, 6 70 Z" fill="url(#og-m-front)" />
+            <path d="M 96 48.5 L 137 19.5 C 151 10.5, 166 15.5, 166 29 L 166 49.5 L 96 101.5 Z" fill="url(#og-m-front)" />
+            <text x="196" y="106" fill="#FFFFFF" font-size="104" font-weight="900" letter-spacing="-3" font-family="Inter, Pretendard, sans-serif">monthly</text>
+            <circle cx="614" cy="95" r="12.5" fill="#E5534B" />
+          </g>
+
+          <!-- 우측 상단 슬로건 캡슐 -->
+          <rect x="852" y="74" width="266" height="44" rx="22" fill="#E11D48" fill-opacity="0.18" stroke="#FF5A6E" stroke-opacity="0.55" stroke-width="1.5" />
+          <circle cx="880" cy="96" r="5" fill="#FF5A6E" />
+          <text x="896" y="103" fill="#FF8A98" font-size="19" font-weight="800" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">렌탈의 새로운 변화</text>
+
+          <!-- 메인 후킹 배지 -->
+          <rect x="84" y="170" width="352" height="44" rx="12" fill="url(#cta-grad)" />
+          <text x="260" y="199" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="800" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">대출 아님 · 신용점수 영향 없음</text>
+
+          <!-- 메인 헤드라인 -->
+          <text x="84" y="294" fill="#FFFFFF" font-size="64" font-weight="900" letter-spacing="-1.5" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">쓰던 매장 장비 그대로,</text>
+          <text x="84" y="378" font-size="66" font-weight="900" letter-spacing="-1.5" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+            <tspan fill="#FF5A6E">운영자금</tspan>
+            <tspan fill="#FFFFFF">을 확보하세요.</tspan>
+          </text>
+
+          <!-- 서브 설명 -->
+          <text x="86" y="438" fill="#CBD5E1" font-size="26" font-weight="600" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">장비는 지금처럼 그대로 사용 · 완납 시 소유권 100% 사장님께 이전</text>
+
+          <!-- 하단 3대 핵심 체크 바 -->
+          <rect x="84" y="486" width="322" height="64" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.15" />
+          <text x="245" y="526" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">✔ 영업 중단 0초 그대로</text>
+
+          <rect x="424" y="486" width="346" height="64" rx="18" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.15" />
+          <text x="597" y="526" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">✔ 세금계산서 · 경비처리</text>
+
+          <rect x="788" y="486" width="330" height="64" rx="18" fill="#E11D48" fill-opacity="0.24" stroke="#FF5A6E" stroke-opacity="0.55" />
+          <text x="953" y="526" text-anchor="middle" fill="#FF9AA6" font-size="22" font-weight="800" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">✔ 무료 렌탈한도 조회 →</text>
+        </svg>
+      `;
+
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 630;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 1200, 630);
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'og-image.png';
+        link.href = pngDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
 
     // 확정 CI Kit 1번 기본 가로형 (Primary Horizontal: 2.5D 대각 폴딩 코랄 리본 M 심볼 + monthly 워드마크 + 코랄 도트)
     function MonthlyLogo({ darkBg = false, className = "h-7" }) {
@@ -1561,9 +1689,33 @@
                   </div>
                 )}
 
-                {/* [TAB 3] 배너관리 (영상 최대 10개 업로드 및 노출 ON/OFF) */}
+                {/* [TAB 3] 배너관리 (영상 최대 10개 업로드 및 노출 ON/OFF + 카톡 공유 이미지 다운로드) */}
                 {adminTab === 'banners' && (
                   <div className="space-y-5">
+                    {/* 카카오톡 / SNS 링크 공유 썸네일(og-image.png) 다운로드 카드 */}
+                    <div className="p-5 rounded-3xl bg-gradient-to-r from-[#131C31] to-[#230B1A] border border-[#E11D48]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="px-2 py-0.5 rounded-md bg-[#FEE500] text-[#191919] text-[10px] font-black">
+                            KAKAO / SNS 공유 카드
+                          </span>
+                          <h3 className="text-sm sm:text-base font-black text-white">
+                            링크 공유 썸네일 이미지 (`og-image.png`, 1200×630)
+                          </h3>
+                        </div>
+                        <p className="text-xs text-slate-300">
+                          다운로드한 <code className="text-[#FF7A70] font-bold">og-image.png</code> 파일을 <code className="text-white">public</code> 폴더에 넣고 배포하면 카톡 링크 공유 시 이미지와 설명이 함께 노출됩니다.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={downloadOgImagePng}
+                        className="px-4 py-3 rounded-2xl bg-white text-slate-950 hover:bg-rose-50 text-xs font-black shrink-0 shadow-lg transition"
+                      >
+                        🖼️ og-image.png 다운로드
+                      </button>
+                    </div>
+
                     <div className="p-5 rounded-3xl bg-[#0B1120] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <h3 className="text-base font-black text-white">
@@ -1708,16 +1860,26 @@
 
       return (
         <div className="min-h-screen w-full flex justify-center bg-[#070B14] relative selection:bg-[#E11D48] selection:text-white">
-          {/* 미리보기(Preview) 환경에서만 노출되는 /admin 테스트 전환 플로팅 배지 (실제 배포 시 자동 숨김) */}
+          {/* 미리보기(Preview) 환경에서만 노출되는 툴 버튼 (실제 호스팅 배포 시 자동 숨김) */}
           {isPreviewEnv && (
-            <button
-              type="button"
-              onClick={() => navigateToRoute('admin')}
-              className="fixed top-3 right-3 z-50 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-[#E11D48] border border-white/15 text-white text-[11px] font-extrabold shadow-lg backdrop-blur transition flex items-center gap-1.5"
-              title="실제 배포 시에는 URL 끝에 /admin 입력으로만 접속됩니다"
-            >
-              <span>🔒 /admin 관리자 테스트</span>
-            </button>
+            <div className="fixed top-3 right-3 z-50 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={downloadOgImagePng}
+                className="px-3 py-1.5 rounded-full bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] text-[11px] font-black shadow-lg transition flex items-center gap-1"
+                title="카카오톡 링크 공유용 1200x630 썸네일 이미지(og-image.png) 다운로드"
+              >
+                <span>🖼️ 카톡 공유이미지(og-image.png) 받기</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateToRoute('admin')}
+                className="px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-[#E11D48] border border-white/15 text-white text-[11px] font-extrabold shadow-lg backdrop-blur transition flex items-center gap-1.5"
+                title="실제 배포 시에는 URL 끝에 /admin 입력으로만 접속됩니다"
+              >
+                <span>🔒 /admin 관리자</span>
+              </button>
+            </div>
           )}
 
           {/* PC 배경 좌측 고정 브랜드 가이드 */}
