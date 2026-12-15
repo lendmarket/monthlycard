@@ -23,12 +23,36 @@
   <meta name="twitter:description" content="대출 아님 · 신용점수 영향 없음! 매장 보유 장비로 운영자금을 확보하고, 렌탈 완납 시 소유권은 100% 사장님께 이전됩니다." />
   <meta name="twitter:image" content="https://monthlycard.web.app/og-image.png?v=3" />
 
-  <!-- 브라우저 탭 파비콘 (monthly. 코랄 리본 M 심볼) -->
+  <!-- 브라우저 탭 & 모바일 홈화면 파비콘 (확정 레드 3D 폴딩 리본 M 심볼 · 화이트 배경) -->
   <link
+    id="monthly-favicon-svg"
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 130'%3E%3Crect width='180' height='130' rx='32' fill='%23111319'/%3E%3Cpath d='M69 28v68a16 16 0 0 0 32 0V28Z' fill='%23B92F28'/%3E%3Cpath d='M135 28v68a16 16 0 0 0 32 0V28Z' fill='%23B92F28'/%3E%3Cpath d='M14 108c0 2.5 2.4 3.5 4.6 1.8L101 48V29c0-13-14-18-27-9L23 53c-6 4-9 9-9 16Z' fill='%23F26A60'/%3E%3Cpath d='M101 48l39-28c13-9 27-4 27 9v20l-66 50Z' fill='%23F26A60'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 920 920'%3E%3Cdefs%3E%3ClinearGradient id='rp' x1='775' y1='396' x2='775' y2='738' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23BC1A15'/%3E%3Cstop offset='100%25' stop-color='%23D6231E'/%3E%3C/linearGradient%3E%3ClinearGradient id='mlp' x1='438' y1='400' x2='438' y2='724' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23B81914'/%3E%3Cstop offset='100%25' stop-color='%23D4221D'/%3E%3C/linearGradient%3E%3ClinearGradient id='mrf' x1='680' y1='260' x2='550' y2='680' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F53932'/%3E%3Cstop offset='100%25' stop-color='%23E3251F'/%3E%3C/linearGradient%3E%3ClinearGradient id='lf' x1='360' y1='260' x2='150' y2='730' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F63B34'/%3E%3Cstop offset='100%25' stop-color='%23E42620'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='40' y='40' width='920' height='920' fill='%23FFFFFF'/%3E%3Cpath d='M680 547 L852 396 Q870 418 870 456 L870 643 A95 95 0 0 1 680 643 Z' fill='url(%23rp)' stroke='%239E1410' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M348 553 L528 390 L528 690 C504 712 476 724 444 724 C391 724 348 681 348 628 Z' fill='url(%23mlp)' stroke='%239E1410' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M528 378 L608 294 C646 254 716 254 754 292 L852 396 L528 690 Z' fill='url(%23mrf)' stroke='%239E1410' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M125 730 L125 496 Q125 444 164 410 L304 288 C344 253 410 253 448 292 L528 378 L528 390 L135 736 Q125 743 125 730 Z' fill='url(%23lf)' stroke='%239E1410' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E"
   />
+  <script>
+    // Safari / iOS / Android 호환용 고해상도 PNG 파비콘 & Apple Touch Icon 자동 생성
+    (function () {
+      var svgLink = document.getElementById('monthly-favicon-svg');
+      if (!svgLink) return;
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = 180;
+          c.height = 180;
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, 180, 180);
+          var pngUrl = c.toDataURL('image/png');
+          var apple = document.createElement('link');
+          apple.rel = 'apple-touch-icon';
+          apple.href = pngUrl;
+          document.head.appendChild(apple);
+        } catch (e) {}
+      };
+      img.src = svgLink.href;
+    })();
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
